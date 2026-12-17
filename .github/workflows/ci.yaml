@@ -65,7 +65,7 @@ jobs:
 
       - name: Build Docker Image
         run: |
-          docker build -t "$IMAGE_NAME:$IMAGE_TAG" .
+          docker build -t --pull "$IMAGE_NAME:$IMAGE_TAG" .
 
       # Stage 7 - Container Vulnerability Scan
 
