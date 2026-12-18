@@ -13,7 +13,9 @@ RUN groupadd --gid 10001 appgroup && \
 COPY requirements.txt .
 
 RUN pip install --no-cache-dir --upgrade pip setuptools && \
-    pip install --no-cache-dir -r requirements.txt
+    pip install --no-cache-dir -r requirements.txt && \
+    pip check && \
+    pip uninstall -y setuptools pip
 
 COPY app.py .
 
